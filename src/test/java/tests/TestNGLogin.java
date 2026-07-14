@@ -1,14 +1,14 @@
 package tests;
 
-import Utilities.WaitUtility;
+import base.BaseClass;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.CartPage;
+import pages.CheckoutPage;
+import pages.InventoryPage;
+import pages.LoginPage;
 
 public class TestNGLogin extends BaseClass {
 
@@ -27,15 +27,33 @@ public class TestNGLogin extends BaseClass {
 
         InventoryPage inventory  = new InventoryPage(driver);
         inventory.addToCart();
+        Thread.sleep(3000);
 
-        //verifyCart
-        WebElement element = driver.findElement(By.className("shopping_cart_badge"));
-        String Actual = element.getText();
-        String Expected = "1";
-        Assert.assertEquals(Actual, Expected);
+        CartPage cart = new CartPage(driver);
+        cart.openCart();
+        Thread.sleep(2000);
+
+        cart.clickCheckout();
+        Thread.sleep(2000);
+
+        CheckoutPage checkout = new CheckoutPage(driver);
+
+        checkout.enterDetails();
+        Thread.sleep(2000);
+
+        checkout.finishOrder();
+        Thread.sleep(2000);
+
+        String actual = driver.findElement(By.className("complete-header")).getText();
+        String expected = "Thank you for your order!";
+
+        Assert.assertEquals(actual, expected);
+
+        driver.findElement(By.id("back-to-products")).click();
 
 
         inventory.Logout();
+
 
 
 

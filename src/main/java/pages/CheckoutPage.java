@@ -11,11 +11,11 @@ public class CheckoutPage {
         this.driver = driver;
     }
 
-    public void enterDetails() {
+    public void enterDetails(String firstName, String lastName, String postalCode) {
 
-        driver.findElement(By.id("first-name")).sendKeys("Nirenjana");
-        driver.findElement(By.id("last-name")).sendKeys("JV");
-        driver.findElement(By.id("postal-code")).sendKeys("600001");
+        driver.findElement(By.id("first-name")).sendKeys(firstName);
+        driver.findElement(By.id("last-name")).sendKeys(lastName);
+        driver.findElement(By.id("postal-code")).sendKeys(postalCode);
 
         driver.findElement(By.id("continue")).click();
     }

@@ -1,5 +1,4 @@
 package tests;
-
 import base.BaseClass;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -17,29 +16,26 @@ public class TestNGLogin extends BaseClass {
 
         LoginPage login = new LoginPage(driver);
         login.login();
+        Thread.sleep(3000);
+
 
         //verifyLogin
         String actualTitle = driver.getTitle();
         String expectedTitle = "Swag Labs";
         Assert.assertEquals(actualTitle, expectedTitle);
-        Thread.sleep(3000);
 
 
         InventoryPage inventory  = new InventoryPage(driver);
         inventory.addToCart();
-        Thread.sleep(3000);
 
         CartPage cart = new CartPage(driver);
         cart.openCart();
-        Thread.sleep(2000);
 
         cart.clickCheckout();
-        Thread.sleep(2000);
 
         CheckoutPage checkout = new CheckoutPage(driver);
 
-        checkout.enterDetails();
-        Thread.sleep(2000);
+        checkout.enterDetails("Nirenjana","JV","6315032");
 
         checkout.finishOrder();
         Thread.sleep(2000);

@@ -12,10 +12,11 @@ public class SortProductsTest extends BaseClass {
 
         LoginPage login = new LoginPage(driver);
         login.login();
+        Thread.sleep(3000);
 
         InventoryPage inventory = new InventoryPage(driver);
         inventory.sortHighToLow();
-        Thread.sleep(3000);
+
 
     }
 }
